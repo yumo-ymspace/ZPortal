@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Terms of Service - ZPortal</title>
+    <!-- Official Favicon -->
+    <link rel="icon" href="https://www.zhonghuasec.moe.edu.sg/images/logo.jpg" type="image/jpeg">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        // Check for dark mode preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <style>
+        :root {
+            /* Premium Branding Colors */
+            --primary: #006a4e; 
+            --primary-dark: #004d38;
+            --accent: #d4af37; 
+            
+            /* Light Mode Variables */
+            --bg: #f4f6f8;
+            --white: #ffffff;
+            --surface: rgba(255, 255, 255, 0.8);
+            --text: #2d3748;
+            --text-light: #718096;
+            --card-border: rgba(0, 106, 78, 0.1);
+            
+            /* Majestic Premium Shadows */
+            --shadow-premium: 0 20px 40px -15px rgba(0, 106, 78, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark {
+            /* Dark Mode Variables */
+            --bg: #0f172a; 
+            --white: #1e293b; 
+            --surface: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc; 
+            --text-light: #94a3b8; 
+            --card-border: rgba(255, 255, 255, 0.05);
+            --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+        }
+
+        html, body { max-width: 100vw; overflow-x: hidden; margin: 0; padding: 0; } 
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg); 
+            color: var(--text); 
+            line-height: 1.6;
+            transition: background-color 0.4s ease;
+        }
+
+        /* --- Modern Ambient Mists --- */
+        .ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+        .glow-orb-1 { position: absolute; top: -15%; left: -10%; width: 55vw; height: 55vw; background: radial-gradient(circle, rgba(0, 106, 78, 0.1) 0%, transparent 60%); border-radius: 50%; filter: blur(60px); animation: drift 20s infinite alternate ease-in-out; }
+        .glow-orb-2 { position: absolute; bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 60%); border-radius: 50%; filter: blur(80px); animation: drift 15s infinite alternate-reverse ease-in-out; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.05); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .policy-card {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-premium);
+            border: 1px solid var(--card-border);
+            padding: 3rem 4rem;
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .header-section { text-align: center; margin-bottom: 3rem; }
+        .header-section i { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+        .header-section h1 { font-size: 2.5rem; font-weight: 900; margin: 0 0 0.5rem 0; letter-spacing: -1px; }
+        .header-section p { color: var(--text-light); font-size: 1.1rem; font-weight: 500; }
+
+        .last-updated {
+            text-align: center; font-size: 0.9rem; color: var(--text-light);
+            margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--card-border);
+        }
+
+        .policy-content h2 { color: var(--primary); font-size: 1.5rem; font-weight: 800; margin: 2.5rem 0 1rem 0; display: flex; align-items: center; gap: 10px; }
+        .policy-content h3 { color: var(--text); font-size: 1.2rem; font-weight: 700; margin: 1.5rem 0 0.5rem 0; }
+        .policy-content p, .policy-content ul { font-size: 1.05rem; margin-bottom: 1.5rem; color: var(--text); }
+        .policy-content ul { padding-left: 1.5rem; }
+        .policy-content li { margin-bottom: 0.75rem; }
+        .policy-content strong { color: var(--primary-dark); font-weight: 700; }
+        .dark .policy-content strong { color: var(--accent); }
+        .policy-content a { color: var(--primary); text-decoration: none; font-weight: 600; transition: opacity 0.2s; }
+        .policy-content a:hover { text-decoration: underline; opacity: 0.8; }
+
+        .highlight-box {
+            background: var(--empty-bg);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0 1rem 1rem 0;
+            margin: 1.5rem 0;
+            border-top: 1px solid var(--card-border);
+            border-right: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .btn-back {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            background: var(--white); color: var(--text); text-decoration: none;
+            padding: 1rem 2rem; border-radius: 50px; font-weight: 800; font-size: 1.05rem;
+            box-shadow: var(--shadow-premium); border: 1px solid var(--card-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 3rem; width: 100%; box-sizing: border-box;
+        }
+        .btn-back:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; margin: 2rem auto; }
+            .policy-card { padding: 2rem 1.5rem; }
+            .header-section h1 { font-size: 2rem; }
+            .policy-content h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Mists -->
+    <div class="ambient-bg">
+        <div class="glow-orb-1"></div>
+        <div class="glow-orb-2"></div>
+    </div>
+
+    <div class="container">
+        <div class="policy-card">
+            
+            <div class="header-section">
+                <i class="fas fa-file-contract"></i>
+                <h1>Terms of Service</h1>
+                <p>Guidelines for using ZPortal responsibly</p>
+            </div>
+
+            <div class="last-updated">
+                Last Updated: March 10, 2026
+            </div>
+
+            <div class="policy-content">
+                <h2><i class="fas fa-handshake"></i> 1. Acceptance of Terms</h2>
+                <p>By accessing and using ZPortal ("the Application"), you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree to abide by these terms, please do not use this service.</p>
+
+                <div class="highlight-box">
+                    <strong>Disclaimer:</strong> ZPortal is an independent, community-driven student utility designed to improve productivity. Unless expressly stated otherwise, it is not officially affiliated with or endorsed by Zhonghua Secondary School or the Ministry of Education (MOE).
+                </div>
+
+                <h2><i class="fas fa-users"></i> 2. User Responsibilities & Conduct</h2>
+                <p>As a user of ZPortal, you agree to the following conditions when utilizing our community features, notes, and infrastructure:</p>
+                <ul>
+                    <li><strong>Account Security:</strong> You are solely responsible for maintaining the confidentiality of your Google account credentials. Do not share your login authorization with anyone.</li>
+                    <li><strong>Appropriate Content:</strong> When sharing "Public Notes" or attachments to the Community Notes board, you must strictly abstain from uploading malicious executables, unauthorized copyrighted material, or any content that contravenes the Zhonghua Secondary School code of conduct.</li>
+                    <li><strong>Respectful Interaction:</strong> Any feedback submitted via the Support portal must be constructive and free of abusive or harassing language.</li>
+                    <li><strong>Platform Integrity & Security:</strong> You shall not attempt to disrupt the service, bypass cryptographic security measures, execute Cross-Site Scripting (XSS) or SQL Injection payloads, manipulate UI styling (CSS Injections), scrape data, or access data belonging to other users. Any attempt to compromise the platform's infrastructure will result in immediate and permanent suspension.</li>
+                </ul>
+
+                <h2><i class="fas fa-robot"></i> 3. Artificial Intelligence (ZHSS AI) Services</h2>
+                <p>ZPortal integrates advanced Cloud Artificial Intelligence via a secure, server-side proxy. By utilizing ZHSS AI, you acknowledge and agree to the following:</p>
+                <ul>
+                    <li><strong>Generative Nature:</strong> The AI generates responses based on probabilistic language models. While engineered for high logical accuracy, ZPortal explicitly disclaims any warranties regarding the absolute factual correctness of the output.</li>
+                    <li><strong>Independent Verification:</strong> Users must independently verify all critical academic information, scheduling deadlines, or facts provided by the AI.</li>
+                    <li><strong>Academic Integrity:</strong> ZHSS AI is provisioned strictly as a study aid. Utilizing the AI to generate content intended to bypass Zhonghua Secondary School's academic integrity or anti-plagiarism policies is strictly prohibited.</li>
+                </ul>
+
+                <h2><i class="fas fa-plug"></i> 4. Third-Party Integrations</h2>
+                <h3>Google Workspace API</h3>
+                <p>ZPortal utilizes Google APIs to synchronize and display your classroom data directly on the dashboard. Your use of this integration is governed by the <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Terms of Service</a> and our <a href="privacy_policy.html">Privacy Policy</a>. ZPortal maintains strict, authorized read-only access and possesses no capability to alter or submit your Google Classroom coursework.</p>
+                
+                <h3>External Links</h3>
+                <p>Our dashboard and global news feeds contain links to external web properties (such as official school timetables or news syndications). We do not own or control these external sites and are not responsible for their content, privacy policies, or availability.</p>
+
+                <h2><i class="fas fa-exclamation-triangle"></i> 5. Disclaimer of Warranties</h2>
+                <p>The service is provided on an "AS IS" and "AS AVAILABLE" basis. While we utilize rigorous server-side caching and parallel data fetching to ensure high availability, we make no guarantees regarding absolute completeness, real-time reliability, or uninterrupted service. <strong>You remain fully responsible for independently verifying your assignment deadlines, exam dates, and official school schedules.</strong></p>
+
+                <h2><i class="fas fa-balance-scale"></i> 6. Limitation of Liability</h2>
+                <p>In no event shall ZPortal, its developers, or its administrators be liable for any indirect, incidental, special, consequential, or punitive damages. This includes, without limitation, missed academic assignments, loss of digital notes, or other intangible losses, resulting from your access to, use of, or inability to use the service.</p>
+
+                <h2><i class="fas fa-edit"></i> 7. Changes to Terms</h2>
+                <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time to reflect new architectural features or policy updates. By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms.</p>
+                
+                <h2><i class="fas fa-envelope"></i> 8. Contact Information</h2>
+                <p>If you have any questions about these Terms, or if you need to report a violation of these terms by another user, please contact the site administrator via the built-in Feedback & Support portal.</p>
+            </div>
+
+            <a href="javascript:history.back()" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Return to ZPortal
+            </a>
+            
+        </div>
+    </div>
+
+</body>
+</html>

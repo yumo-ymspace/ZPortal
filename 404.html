@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>404 Page Not Found - ZPortal</title>
+    <!-- Official Favicon -->
+    <link rel="icon" href="https://www.zhonghuasec.moe.edu.sg/images/logo.jpg" type="image/jpeg">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        // Check for dark mode preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <style>
+        :root {
+            /* Fresh Light Theme Palette */
+            --primary: #006a4e;
+            --primary-dark: #004d38;
+            --accent: #d4af37;
+            --bg: #f4f6f8;       
+            --surface: rgba(255, 255, 255, 0.8);
+            --border-glow: rgba(0, 106, 78, 0.15); 
+            --text: #1e293b;
+            --text-light: #64748b;
+            --shadow-soft: 0 20px 40px -15px rgba(0, 106, 78, 0.1);
+        }
+
+        .dark {
+            --bg: #0f172a; 
+            --surface: rgba(30, 41, 59, 0.7);
+            --border-glow: rgba(255, 255, 255, 0.05);
+            --text: #f8fafc; 
+            --text-light: #94a3b8; 
+            --shadow-soft: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: background-color 0.4s ease;
+        }
+
+        /* --- Modern Ambient Mists --- */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .glow-orb-1 {
+            position: absolute; top: -15%; left: -10%; width: 55vw; height: 55vw;
+            background: radial-gradient(circle, rgba(0, 106, 78, 0.15) 0%, transparent 60%);
+            border-radius: 50%; filter: blur(60px);
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+        
+        .glow-orb-2 {
+            position: absolute; bottom: -20%; right: -10%; width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+            border-radius: 50%; filter: blur(80px);
+            animation: drift 15s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.05); }
+        }
+
+        /* --- Glassmorphism Error Card --- */
+        .error-card {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 4rem 3rem;
+            border-radius: 2rem;
+            box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-glow);
+            text-align: center;
+            position: relative;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .error-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 10%; width: 80%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.5;
+        }
+
+        .error-code {
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 1;
+            margin: 0 0 1rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            filter: drop-shadow(0 10px 15px rgba(0, 106, 78, 0.2));
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .error-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0 0 0.5rem 0;
+            letter-spacing: -0.5px;
+        }
+
+        .error-desc {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .btn-return {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 25px rgba(0, 106, 78, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-return:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 106, 78, 0.4);
+        }
+
+        .redirect-note {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        
+        .redirect-note span {
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(40px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Mists -->
+    <div class="ambient-bg">
+        <div class="glow-orb-1"></div>
+        <div class="glow-orb-2"></div>
+    </div>
+
+    <!-- 404 Card -->
+    <div class="error-card">
+        <h1 class="error-code">404</h1>
+        <h2 class="error-title">Lost in the Void</h2>
+        <p class="error-desc">The page you are looking for has been moved, deleted, or doesn't exist on ZPortal's servers.</p>
+        
+        <a href="/index" class="btn-return">
+            <i class="fas fa-home"></i> Return to Safety
+        </a>
+        
+        <div class="redirect-note">
+            Auto-redirecting in <span id="countdown">5</span> seconds...
+        </div>
+    </div>
+
+    <script>
+        // Smooth countdown and automatic redirect logic
+        let timeLeft = 5;
+        const countdownElement = document.getElementById('countdown');
+        
+        const timer = setInterval(() => {
+            timeLeft--;
+            countdownElement.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                window.location.href = '/index'; // Redirects to index
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

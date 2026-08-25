@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Privacy Policy - ZPortal</title>
+    <!-- Official Favicon -->
+    <link rel="icon" href="https://www.zhonghuasec.moe.edu.sg/images/logo.jpg" type="image/jpeg">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        // Check for dark mode preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <style>
+        :root {
+            /* Premium Branding Colors */
+            --primary: #006a4e; 
+            --primary-dark: #004d38;
+            --accent: #d4af37; 
+            
+            /* Light Mode Variables */
+            --bg: #f4f6f8;
+            --white: #ffffff;
+            --surface: rgba(255, 255, 255, 0.8);
+            --text: #2d3748;
+            --text-light: #718096;
+            --card-border: rgba(0, 106, 78, 0.1);
+            
+            /* Majestic Premium Shadows */
+            --shadow-premium: 0 20px 40px -15px rgba(0, 106, 78, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark {
+            /* Dark Mode Variables */
+            --bg: #0f172a; 
+            --white: #1e293b; 
+            --surface: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc; 
+            --text-light: #94a3b8; 
+            --card-border: rgba(255, 255, 255, 0.05);
+            --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+        }
+
+        html, body { max-width: 100vw; overflow-x: hidden; margin: 0; padding: 0; } 
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg); 
+            color: var(--text); 
+            line-height: 1.6;
+            transition: background-color 0.4s ease;
+        }
+
+        /* --- Modern Ambient Mists --- */
+        .ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+        .glow-orb-1 { position: absolute; top: -15%; left: -10%; width: 55vw; height: 55vw; background: radial-gradient(circle, rgba(0, 106, 78, 0.1) 0%, transparent 60%); border-radius: 50%; filter: blur(60px); animation: drift 20s infinite alternate ease-in-out; }
+        .glow-orb-2 { position: absolute; bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 60%); border-radius: 50%; filter: blur(80px); animation: drift 15s infinite alternate-reverse ease-in-out; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.05); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .policy-card {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-premium);
+            border: 1px solid var(--card-border);
+            padding: 3rem 4rem;
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .header-section { text-align: center; margin-bottom: 3rem; }
+        .header-section i { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+        .header-section h1 { font-size: 2.5rem; font-weight: 900; margin: 0 0 0.5rem 0; letter-spacing: -1px; }
+        .header-section p { color: var(--text-light); font-size: 1.1rem; font-weight: 500; }
+
+        .last-updated {
+            text-align: center; font-size: 0.9rem; color: var(--text-light);
+            margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--card-border);
+        }
+
+        .policy-content h2 { color: var(--primary); font-size: 1.5rem; font-weight: 800; margin: 2.5rem 0 1rem 0; display: flex; align-items: center; gap: 10px; }
+        .policy-content h3 { color: var(--text); font-size: 1.1rem; font-weight: 800; margin: 1.5rem 0 0.5rem 0; }
+        .policy-content p, .policy-content ul { font-size: 1.05rem; margin-bottom: 1.5rem; color: var(--text); }
+        .policy-content ul { padding-left: 1.5rem; }
+        .policy-content li { margin-bottom: 0.75rem; }
+        .policy-content strong { color: var(--primary-dark); font-weight: 700; }
+        .dark .policy-content strong { color: var(--accent); }
+        .policy-content a { color: var(--primary); text-decoration: none; font-weight: 600; transition: opacity 0.2s; }
+        .policy-content a:hover { text-decoration: underline; opacity: 0.8; }
+        .policy-content code { background: var(--card-border); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; font-family: monospace; color: var(--text-light); }
+
+        .feature-box {
+            background: var(--empty-bg);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0 1rem 1rem 0;
+            margin: 1.5rem 0;
+            border-top: 1px solid var(--card-border);
+            border-right: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .feature-box h3 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+        .feature-box p { margin: 0; font-size: 0.95rem; }
+        .feature-box ul { margin: 0.5rem 0 0 0; font-size: 0.95rem; }
+
+        .btn-back {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            background: var(--white); color: var(--text); text-decoration: none;
+            padding: 1rem 2rem; border-radius: 50px; font-weight: 800; font-size: 1.05rem;
+            box-shadow: var(--shadow-premium); border: 1px solid var(--card-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 3rem; width: 100%; box-sizing: border-box;
+        }
+        .btn-back:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1rem; margin: 2rem auto; }
+            .policy-card { padding: 2rem 1.5rem; }
+            .header-section h1 { font-size: 2rem; }
+            .policy-content h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Mists -->
+    <div class="ambient-bg">
+        <div class="glow-orb-1"></div>
+        <div class="glow-orb-2"></div>
+    </div>
+
+    <div class="container">
+        <div class="policy-card">
+            
+            <div class="header-section">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Privacy Policy</h1>
+                <p>Transparent data practices for ZPortal</p>
+            </div>
+
+            <div class="last-updated">
+                Last Updated: March 10, 2026
+            </div>
+
+            <div class="policy-content">
+                <p>Welcome to <strong>ZPortal</strong>. This Privacy Policy ("Policy") governs the data collection, processing, and storage practices employed by ZPortal ("we," "our," or "the Application"). We are steadfastly committed to safeguarding the privacy, security, and digital wellbeing of all students and staff at Zhonghua Secondary School. By accessing or utilizing ZPortal, you consent to the data practices described herein.</p>
+
+                <h2><i class="fas fa-database"></i> 1. Data Collection and Processing</h2>
+                <p>To furnish a personalized and functionally robust academic experience, ZPortal necessitates the collection of specific user data during the onboarding process and subsequent usage:</p>
+                
+                <h3>A. Information from Google Authentication</h3>
+                <p>Upon authenticating via your institutional Google account, we securely ingest the following profile parameters:</p>
+                <ul>
+                    <li><strong>Legal Name</strong></li>
+                    <li><strong>Institutional Email Address</strong> (@students.edu.sg)</li>
+                    <li><strong>Profile Picture</strong> (Avatar URL)</li>
+                    <li><strong>Google User Identification Number</strong></li>
+                </ul>
+                
+                <h3>B. User-Provided Academic Data</h3>
+                <p>During profile initialization, you are required to submit:</p>
+                <ul>
+                    <li><strong>Class Designation</strong></li>
+                    <li><strong>Co-Curricular Activity (CCA) Enrollment</strong></li>
+                </ul>
+                
+                <h3>C. User-Generated Content</h3>
+                <p>ZPortal processes and stores digital study tasks, personal notes, and file attachments explicitly authored or uploaded by you within the platform's infrastructure.</p>
+
+                <h2><i class="fas fa-sync"></i> 2. Google Workspace & Classroom Integration</h2>
+                <div class="feature-box">
+                    <h3><i class="fab fa-google"></i> Read-Only OAuth Delegation</h3>
+                    <p>Should you elect to synchronize your academic schedule, ZPortal requests <strong>strictly read-only access</strong> to your Google Classroom data:</p>
+                    <ul>
+                        <li><code>https://www.googleapis.com/auth/classroom.courses.readonly</code>: To view enrolled classes.</li>
+                        <li><code>https://www.googleapis.com/auth/classroom.coursework.me.readonly</code>: To view course work and status.</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Data Protection Guarantee:</strong> This access is utilized exclusively for the real-time aggregation and display of academic assignments within your dashboard interface. ZPortal possesses no programmatic authority to modify, submit, or delete your Google Classroom coursework. Furthermore, <strong>we do not persistently cache or store your Google Classroom assignment data in our database.</strong></p>
+                </div>
+
+                <h2><i class="fas fa-robot"></i> 3. Artificial Intelligence Integration (ZHSS AI)</h2>
+                <div class="feature-box" style="border-left-color: var(--primary);">
+                    <h3><i class="fas fa-cloud"></i> Secure Third-Party API Processing</h3>
+                    <p>ZPortal incorporates a built-in AI Assistant (ZHSS AI) powered by advanced Large Language Models (LLMs). To formulate highly accurate and contextual responses, user queries alongside a limited subset of relevant academic context (including your first name, class, CCA schedule, and truncated snippets of recent notes or pending tasks) are transmitted to trusted third-party cloud AI providers (e.g., OpenAI, Groq) via a secure, server-side proxy.</p>
+                    <p style="margin-top: 10px;"><strong>Security & API Usage:</strong> All AI interactions are routed entirely through our backend infrastructure. Your account credentials and our Application Programming Interface (API) keys are strictly isolated from the client environment. Furthermore, data transmitted to these third-party providers via their enterprise APIs is governed by stringent data processing agreements, which explicitly prohibit the retention or utilization of API payload data for training proprietary machine learning models.</p>
+                </div>
+
+                <h2><i class="fas fa-folder-open"></i> 4. Data Storage & Visibility Controls</h2>
+                <p>The integrated Notes application facilitates the drafting of text and attachment of digital files. By default, all generated notes default to a <strong>Private</strong> state. Users maintain sovereign control over visibility through the following privacy tiers:</p>
+                <ul>
+                    <li><strong>Private:</strong> Strictly accessible only by your authenticated user session.</li>
+                    <li><strong>Link Only:</strong> Accessible exclusively to individuals possessing the cryptographically secure, randomized 16-character uniform resource locator (URL).</li>
+                    <li><strong>Public:</strong> Discoverable and indexed for other authenticated ZPortal users within the institutional network.</li>
+                </ul>
+
+                <h2><i class="fas fa-lock"></i> 5. Cryptographic Security & Infrastructure</h2>
+                <p>We deploy rigorous administrative, technical, and physical safeguards to defend your personal information against unauthorized access:</p>
+                <ul>
+                    <li><strong>Transport Layer Security:</strong> ZPortal enforces HTTPS/SSL/TLS encryption for all data transmitted between your local client device and our servers.</li>
+                    <li><strong>Input Sanitization:</strong> All user-submitted data undergoes aggressive server-side sanitization protocols (including HTML entity encoding and tag stripping) to effectively neutralize Cross-Site Scripting (XSS) and SQL Injection vulnerabilities.</li>
+                    <li><strong>Session Integrity:</strong> Authentication states are managed via secure, HTTP-only session tokens to mitigate session hijacking.</li>
+                </ul>
+
+                <h2><i class="fas fa-user-shield"></i> 6. Your Data Protection Rights</h2>
+                <ul>
+                    <li><strong>Revoking Google Access:</strong> You retain the unilateral right to revoke ZPortal's access to your Google account at any time by visiting your Google Account's <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Permissions page</a>.</li>
+                    <li><strong>Account Erasure:</strong> You may exercise your right to request the complete erasure of your account and associated database records (Name, Email, Class, CCA, Notes) by contacting the designated system administrator.</li>
+                </ul>
+
+                <h2><i class="fas fa-balance-scale"></i> 7. Compliance</h2>
+                <p>ZPortal's use and transfer to any other app of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including all Limited Use requirements.</p>
+
+                <h2><i class="fas fa-envelope"></i> 8. Contact & Dispute Resolution</h2>
+                <p>For inquiries pertaining to data privacy, technical vulnerabilities, or policy clarifications, please contact the ZPortal Administration team.</p>
+            </div>
+
+            <a href="javascript:history.back()" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Return to ZPortal
+            </a>
+            
+        </div>
+    </div>
+
+</body>
+</html>
