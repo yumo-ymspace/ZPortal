@@ -147,6 +147,7 @@ $safe_name = isset($user['name']) ? htmlspecialchars(strip_tags($user['name']), 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes progress { from { width: 100%; } to { width: 0%; } }
     </style>
+    <link rel="stylesheet" href="/assets/css/auth.css">
 </head>
 <body>
     <div class="card">

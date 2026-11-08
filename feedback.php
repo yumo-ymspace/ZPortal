@@ -189,9 +189,9 @@ ob_end_flush();
             border-radius: 50%; display: flex; align-items: center; justify-content: center;
             color: white; font-size: 2.5rem; margin-bottom: 1.5rem;
             box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
-            transform: scale(0); transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0; transform: scale(0.94); transition: opacity 180ms ease, transform 220ms var(--ease-out);
         }
-        .success-overlay.active .success-icon-wrapper { transform: scale(1); }
+        .success-overlay.active .success-icon-wrapper { opacity: 1; transform: scale(1); }
 
         .success-overlay h3 { font-size: 2rem; font-weight: 900; color: var(--text); margin: 0 0 0.5rem 0; }
         .success-overlay p { font-size: 1.1rem; color: var(--text-light); line-height: 1.6; margin-bottom: 2rem; }

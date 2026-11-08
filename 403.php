@@ -55,6 +55,7 @@ session_start();
         }
         .btn-home:hover { background: var(--primary-dark); }
     </style>
+    <link rel="stylesheet" href="/assets/css/public.css">
 </head>
 <body>
     <div class="error-card">

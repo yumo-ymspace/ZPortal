@@ -1,0 +1,182 @@
+/* Public and utility pages share the same ZPortal tone as the app shell. */
+
+:root {
+    --public-bg: #f4f7f5;
+    --public-surface: #ffffff;
+    --public-text: #17231f;
+    --public-muted: #6b7b74;
+    --public-border: #dfe9e4;
+    --public-primary: #087f68;
+    --public-primary-dark: #05634f;
+    --public-accent: #e37b4b;
+}
+
+html.dark {
+    --public-bg: #101815;
+    --public-surface: #18231f;
+    --public-text: #eef7f2;
+    --public-muted: #a7bdb3;
+    --public-border: #2c4038;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 8% 0%, rgba(8, 127, 104, 0.1), transparent 24rem),
+        radial-gradient(circle at 95% 100%, rgba(227, 123, 75, 0.08), transparent 22rem),
+        var(--public-bg);
+    color: var(--public-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.ambient-bg,
+.glow-orb-1,
+.glow-orb-2 {
+    display: none;
+}
+
+.error-card,
+.policy-card {
+    border: 1px solid var(--public-border);
+    border-radius: 20px;
+    background: var(--public-surface);
+    box-shadow: 0 18px 45px rgba(21, 47, 38, 0.09);
+    animation: public-enter 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.error-card {
+    width: min(90%, 500px);
+    padding: 3.5rem 2.5rem;
+}
+
+.error-card::before,
+.policy-card::before {
+    height: 3px;
+    background: linear-gradient(90deg, var(--public-primary), var(--public-accent));
+}
+
+.error-code {
+    color: var(--public-primary);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    filter: none;
+    animation: none;
+}
+
+.error-title {
+    color: var(--public-text);
+}
+
+.error-desc,
+.redirect-note {
+    color: var(--public-muted);
+}
+
+.btn-return,
+.btn-home {
+    border: 1px solid var(--public-primary);
+    border-radius: 8px;
+    background: var(--public-primary);
+    box-shadow: 0 8px 16px rgba(8, 127, 104, 0.18);
+    transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-return:hover,
+.btn-home:hover {
+    background: var(--public-primary-dark);
+    box-shadow: 0 10px 20px rgba(8, 127, 104, 0.23);
+    transform: translateY(-1px);
+}
+
+.policy-card {
+    padding: 2.75rem clamp(1.35rem, 5vw, 4rem);
+}
+
+.policy-card::before {
+    background: linear-gradient(90deg, var(--public-primary), var(--public-accent));
+}
+
+.header-section h1,
+.header-section p,
+.policy-content h3,
+.policy-content p,
+.policy-content ul,
+.policy-content li {
+    color: var(--public-text);
+}
+
+.header-section p,
+.last-updated {
+    color: var(--public-muted);
+}
+
+.header-section i,
+.policy-content h2,
+.policy-content a,
+.policy-content strong {
+    color: var(--public-primary);
+}
+
+.feature-box,
+.highlight-box {
+    border-color: var(--public-border);
+    border-left-color: var(--public-accent);
+    border-radius: 0 12px 12px 0;
+    background: color-mix(in srgb, var(--public-primary) 5%, var(--public-surface));
+}
+
+.btn-back {
+    border-radius: 8px;
+    background: var(--public-surface);
+    color: var(--public-text);
+    transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease, color 150ms ease;
+}
+
+.btn-back:hover {
+    border-color: var(--public-primary);
+    color: var(--public-primary);
+    transform: translateY(-1px);
+}
+
+body:has(.title) .container {
+    padding-top: 8%;
+}
+
+.title {
+    color: var(--public-text);
+    letter-spacing: -0.06em;
+}
+
+.desc {
+    color: var(--public-muted);
+}
+
+@media (max-width: 640px) {
+    .error-card {
+        padding: 2.5rem 1.35rem;
+    }
+
+    .policy-card {
+        padding: 2rem 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
+}
+
+@keyframes public-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}

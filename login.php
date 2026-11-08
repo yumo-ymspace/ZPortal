@@ -394,6 +394,7 @@ if (isset($_GET['auth_error']) && array_key_exists($_GET['auth_error'], $auth_er
             .main-footer { flex-direction: column; gap: 0.75rem; text-align: center; }
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/auth.css">
 </head>
 <body>
 

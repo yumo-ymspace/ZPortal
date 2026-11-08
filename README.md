@@ -116,9 +116,11 @@ zportal/
 ├── assets/
 │   ├── avatars/            # Default SVG avatar illustrations
 │   └── css/
-│       └── zportal.css     # Unified CSS stylesheet & design tokens
-├── cache/                  # Cached JSON news feeds
-├── uploads/                # User uploads & note attachments
+│       ├── zportal.css     # Authenticated shell, design tokens & components
+│       ├── auth.css        # Login, registration & account recovery surfaces
+│       └── public.css      # Legal, verification & error surfaces
+├── cache/                  # Cached JSON news feeds (Git ignored)
+├── uploads/                # User uploads & note attachments (Git ignored)
 └── .env.example            # Template for environment configuration
 ```
 
@@ -252,4 +254,4 @@ Set up a recurring cron job to update news feeds every 5 minutes:
 
 ## 📄 License
 
-This project is open source and available under the [Apache License](LICENSE).
+This project is open source and available under the [MIT License](LICENSE).

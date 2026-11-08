@@ -1,0 +1,18 @@
+# Secrets — never commit
+.env
+*.env
+.env.*
+!.env.example
+
+# User-generated & runtime content
+/uploads/
+/cache/
+/logs/
+/tmp/
+
+# Local tool config
+/.claude/
+
+# OS noise
+.DS_Store
+Thumbs.db

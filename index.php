@@ -254,6 +254,38 @@ if ($check_ann_table && $check_ann_table->num_rows > 0) {
         .attachment-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--primary); color: white; padding: 7px 14px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 0.82rem; margin-top: 1.25rem; transition: opacity 0.2s; }
         .attachment-btn:hover { opacity: 0.9; }
     </style>
+    <style>
+        /* Dashboard composition: the shared system owns the visual language. */
+        .dashboard-grid { gap: 1rem; }
+        .dashboard-grid .card { padding: 1.35rem; }
+        .dashboard-grid .card-header { margin-bottom: 1.05rem; }
+        .highlight-card { background: linear-gradient(145deg, rgba(255,255,255,0.1), transparent 48%), linear-gradient(145deg, #087f68, #045744); }
+        .highlight-card::before,
+        .highlight-card::after { opacity: 0; }
+        .week-glass-badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 0.35rem 0.6rem; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; }
+        .class-display { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.07em; }
+        .btn-timetable { min-height: 44px; border-radius: 8px; background: #fff; color: #05634f; box-shadow: none; transition: transform 150ms var(--ease-out), background-color 150ms ease; }
+        .btn-timetable:hover { background: #f0fffa; transform: translateY(-1px); }
+        .cca-card { border-left: 3px solid var(--primary); }
+        .cca-badge { padding: 0.35rem 0.6rem; border: 1px solid rgba(8,127,104,0.22); border-radius: 999px; background: var(--primary-light); color: var(--primary); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+        .cca-session-item,
+        .tic-box,
+        .gc-announcement,
+        .announcement-box { border-radius: 10px; }
+        .cca-session-item:hover,
+        .tic-box:hover,
+        .gc-announcement:hover,
+        .announcement-box:hover { transform: translateY(-1px); }
+        .cca-day-box { background: var(--primary); box-shadow: none; }
+        .classroom-card { border-left: 3px solid var(--info); }
+        .announcement-box { border-left: 3px solid var(--accent); }
+        .date-box-month { background: var(--accent); }
+        .modal-content { border-top: 3px solid var(--primary); }
+        @media (max-width: 640px) {
+            .dashboard-grid .card { padding: 1rem; }
+            .welcome-header h1 { font-size: 1.7rem; }
+        }
+    </style>
 </head>
 <body>
 

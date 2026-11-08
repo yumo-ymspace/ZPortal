@@ -119,6 +119,7 @@ session_write_close();
         @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
         @keyframes drain  { from { width:100%; } to { width:0%; } }
     </style>
+    <link rel="stylesheet" href="/assets/css/auth.css">
 </head>
 <body>
     <div class="card">
